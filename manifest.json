@@ -1,12 +1,12 @@
 {
     "version":  2,
-    "updated_at":  "2026-12-16T22:14:34Z",
+    "updated_at":  "2026-12-16T22:40:00Z",
     "apps":  [
                  {
                      "id":  "system-freefirevn",
                      "name":  "Free Fire",
                      "bundle_id":  "com.garena.ffvn",
-                     "icon_url":  "https://raw.githubusercontent.com/Kobthaha/onichan-mod-server/main/icons/freefire.jpg",
+                     "icon_url":  "https://raw.githubusercontent.com/Kobthaha/onichan-mod-server/main/icons/freefire_v2.jpg",
                      "hidden":  false,
                      "patches":  [
                                      {

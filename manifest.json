@@ -1,54 +1,73 @@
 {
-  "version": 1,
-  "updated_at": "2026-12-17T00:00:00Z",
-  "apps": [
-    {
-      "id": "system-ffm",
-      "name": "FFM",
-      "bundle_id": "com.dts.freefiremax",
-      "icon_url": "https://i.ibb.co/jZMDVKPs/IMG-8637.png",
-      "hidden": false,
-      "patches": []
-    },
-    {
-      "id": "system-ffth",
-      "name": "FFTH",
-      "bundle_id": "com.dts.freefireth",
-      "icon_url": "https://i.ibb.co/27CQSgHV/IMG-8638.png",
-      "hidden": false,
-      "patches": []
-    },
-    {
-      "id": "system-capcut",
-      "name": "CAPCUT",
-      "bundle_id": "com.lemon.lvoverseas",
-      "icon_url": "https://i.ibb.co/Gv6DThXB/IMG-8639.jpg",
-      "hidden": false,
-      "patches": []
-    },
-    {
-      "id": "system-pubg",
-      "name": "PUBG",
-      "bundle_id": "com.tencent.ig",
-      "icon_url": "https://i.ibb.co/5Xvm4Nc6/IMG-8640.jpg",
-      "hidden": false,
-      "patches": []
-    },
-    {
-      "id": "system-lienquan",
-      "name": "LIÊN QUÂN",
-      "bundle_id": "com.garena.game.kgvn",
-      "icon_url": "https://i.ibb.co/3mr8wR8m/IMG-8641.jpg",
-      "hidden": false,
-      "patches": []
-    },
-    {
-      "id": "system-locket",
-      "name": "LOCKET",
-      "bundle_id": "com.locket.Locket",
-      "icon_url": "https://i.ibb.co/pBcZv1RX/IMG-8870.jpg",
-      "hidden": false,
-      "patches": []
-    }
-  ]
+    "version":  2,
+    "updated_at":  "2026-12-16T22:14:34Z",
+    "apps":  [
+                 {
+                     "id":  "system-freefirevn",
+                     "name":  "Free Fire",
+                     "bundle_id":  "com.garena.ffvn",
+                     "icon_url":  "https://raw.githubusercontent.com/Kobthaha/onichan-mod-server/main/icons/freefire.jpg",
+                     "hidden":  false,
+                     "patches":  [
+                                     {
+                                         "id":  "oni-assist-pro",
+                                         "name":  "ONI ASSIST PRO",
+                                         "url":  "https://raw.githubusercontent.com/Kobthaha/onichan-mod-server/main/patches/oni-assist-pro.3105",
+                                         "sha256":  "9a38c1df7ff55a3275f2929cb24d5406903bb4da1f683db3def4dd82ca34959a",
+                                         "password":  "",
+                                         "type":  "aim"
+                                     },
+                                     {
+                                         "id":  "oni-sensi-super",
+                                         "name":  "ONI SENSI SUPER",
+                                         "url":  "https://raw.githubusercontent.com/Kobthaha/onichan-mod-server/main/patches/oni-sensi-super.3105",
+                                         "sha256":  "6cbba35e46694c13330fa9ca5116d79e22857cd526631781abfa5e7cc47761a7",
+                                         "password":  "",
+                                         "type":  "aim"
+                                     },
+                                     {
+                                         "id":  "oni-headlock",
+                                         "name":  "ONI HEADLOCK",
+                                         "url":  "https://raw.githubusercontent.com/Kobthaha/onichan-mod-server/main/patches/oni-headlock.3105",
+                                         "sha256":  "58f0f8c6b3d96da53f227afa1f571183f915031458b070f12cc9b85955a78101",
+                                         "password":  "",
+                                         "type":  "aim"
+                                     },
+                                     {
+                                         "id":  "oni-armor",
+                                         "name":  "ONI ARMOR",
+                                         "url":  "https://raw.githubusercontent.com/Kobthaha/onichan-mod-server/main/patches/oni-armor.3105",
+                                         "sha256":  "78fe5a8ef3e67a9dc172f7e907a772c32529bd70be46b64ed0b8457f210d00e5",
+                                         "password":  "",
+                                         "type":  "mod"
+                                     },
+                                     {
+                                         "id":  "oni-tricklock",
+                                         "name":  "ONI TRICKLOCK",
+                                         "url":  "https://raw.githubusercontent.com/Kobthaha/onichan-mod-server/main/patches/oni-tricklock.3105",
+                                         "sha256":  "2106e64fdb34ab25c969363589c4ad40b1cdc15ff7056192ac93ce420a0a6e42",
+                                         "password":  "",
+                                         "type":  "mod"
+                                     },
+                                     {
+                                         "id":  "oni-sensitivity",
+                                         "name":  "ONI SENSITIVITY",
+                                         "url":  "https://raw.githubusercontent.com/Kobthaha/onichan-mod-server/main/patches/oni-sensitivity.3105",
+                                         "sha256":  "cb1cae4bed0197f005d370abd696e1d59f9ecbf9214f9a29d59390df43981a7d",
+                                         "password":  "",
+                                         "type":  "holo"
+                                     }
+                                 ]
+                 },
+                 {
+                     "id":  "system-lienquan",
+                     "name":  "LIÊN QUÂN",
+                     "bundle_id":  "com.garena.game.kgvn",
+                     "icon_url":  "https://i.ibb.co/3mr8wR8m/IMG-8641.jpg",
+                     "hidden":  false,
+                     "patches":  [
+
+                                 ]
+                 }
+             ]
 }

@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>𝑂𝑁𝐼𝐶𝐻𝐴𝑁 𝑀𝑂𝐷 — Server Manager</title>
+<style>
+  :root {
+    --bg: #07030a;
+    --panel: rgba(22, 6, 16, 0.86);
+    --panel-2: rgba(38, 10, 26, 0.72);
+    --line: rgba(255, 70, 150, 0.28);
+    --pink: #ff3d9a;
+    --pink-soft: #ff8cc6;
+    --text: #f6e9f1;
+    --dim: #a98a9c;
+    --ok: #4fe3a5;
+    --warn: #ffb454;
+    --bad: #ff5d6c;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    font-family: var(--sans);
+    color: var(--text);
+    background:
+      radial-gradient(900px 600px at 50% -10%, rgba(255, 61, 154, 0.18), transparent 60%),
+      radial-gradient(700px 500px at 100% 100%, rgba(255, 61, 154, 0.08), transparent 60%),
+      var(--bg);
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 28px 16px 80px; }
+  header.hero {
+    text-align: center;
+    padding: 18px 0 22px;
+  }
+  .crown { color: var(--pink-soft); font-size: 26px; line-height: 1; text-shadow: 0 0 18px rgba(255,61,154,.9); }
+  h1 {
+    margin: 10px 0 4px;
+    font-size: 30px;
+    letter-spacing: 1px;
+    font-style: italic;
+    font-weight: 900;
+    text-shadow: 0 0 24px rgba(255,61,154,.65);
+  }
+  .sub { color: var(--pink-soft); font-family: var(--mono); font-size: 11px; letter-spacing: 3px; text-transform: uppercase; }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 18px;
+    margin-top: 16px;
+    box-shadow: 0 12px 40px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.04);
+  }
+  .card h2 {
+    margin: 0 0 12px;
+    font-size: 14px;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    color: var(--pink-soft);
+    font-family: var(--mono);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .card h2 .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--pink); box-shadow: 0 0 10px var(--pink); }
+  label { display: block; font-size: 11px; color: var(--dim); font-family: var(--mono); letter-spacing: .8px; text-transform: uppercase; margin: 10px 0 4px; }
+  input[type=text], input[type=password], input[type=url], select, textarea {
+    width: 100%;
+    background: rgba(0,0,0,.5);
+    border: 1px solid rgba(255, 110, 170, 0.28);
+    border-radius: 9px;
+    padding: 10px 12px;
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 12.5px;
+    outline: none;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--pink);
+    box-shadow: 0 0 0 3px rgba(255,61,154,.18);
+  }
+  textarea { resize: vertical; min-height: 90px; }
+  .row { display: grid; gap: 10px; }
+  .row.cols-2 { grid-template-columns: 1fr 1fr; }
+  .row.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+  @media (max-width: 760px) { .row.cols-2, .row.cols-3 { grid-template-columns: 1fr; } }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    background: linear-gradient(135deg, rgba(255,61,154,.28), rgba(120,16,70,.5));
+    border: 1px solid rgba(255, 90, 160, .75);
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 9px;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .8px;
+    cursor: pointer;
+    transition: transform .1s, box-shadow .15s, opacity .15s;
+  }
+  .btn:hover { box-shadow: 0 0 18px rgba(255,61,154,.45); }
+  .btn:active { transform: translateY(1px); }
+  .btn:disabled { opacity: .45; cursor: not-allowed; box-shadow: none; }
+  .btn.ghost { background: rgba(255,255,255,.03); border-color: rgba(255,255,255,.18); }
+  .btn.danger { background: rgba(255, 60, 80, .14); border-color: rgba(255, 80, 100, .6); color: #ffb3bb; }
+  .btn.small { padding: 7px 11px; font-size: 11px; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; }
+  .spacer { flex: 1; }
+  .pill {
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: 1px;
+    padding: 5px 10px; border-radius: 999px; border: 1px solid var(--line);
+    color: var(--pink-soft); background: rgba(255,61,154,.08);
+  }
+  .pill.ok { color: var(--ok); border-color: rgba(79,227,165,.45); background: rgba(79,227,165,.08); }
+  .pill.bad { color: var(--bad); border-color: rgba(255,93,108,.5); background: rgba(255,93,108,.08); }
+  .app-card {
+    background: var(--panel-2);
+    border: 1px solid rgba(255, 110, 170, .2);
+    border-radius: 13px;
+    padding: 14px;
+    margin-top: 12px;
+  }
+  .app-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 4px; }
+  .app-head .id { font-family: var(--mono); font-size: 11px; color: var(--dim); }
+  .app-head .name { font-weight: 800; font-size: 15px; }
+  .toggle { display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 11px; color: var(--dim); margin: 0; text-transform: none; letter-spacing: 0; }
+  .toggle input { accent-color: var(--pink); }
+  .patch-card {
+    background: rgba(0,0,0,.32);
+    border: 1px dashed rgba(255, 110, 170, .22);
+    border-radius: 11px;
+    padding: 12px;
+    margin-top: 10px;
+  }
+  .patch-title { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
+  .badge { font-family: var(--mono); font-size: 10px; padding: 3px 7px; border-radius: 6px; background: rgba(255,61,154,.14); color: var(--pink-soft); border: 1px solid rgba(255,61,154,.3); }
+  .muted { color: var(--dim); font-size: 11.5px; font-family: var(--mono); }
+  .log {
+    background: #050208; border: 1px solid rgba(255,255,255,.08); border-radius: 10px;
+    font-family: var(--mono); font-size: 11.5px; line-height: 1.6; color: #c9b3c1;
+    padding: 10px 12px; max-height: 220px; overflow: auto; white-space: pre-wrap; word-break: break-word;
+  }
+  .log .ok { color: var(--ok); }
+  .log .bad { color: var(--bad); }
+  .log .warn { color: var(--warn); }
+  .hidden { display: none !important; }
+  a { color: var(--pink-soft); }
+  footer { text-align: center; margin-top: 26px; color: var(--dim); font-family: var(--mono); font-size: 10.5px; letter-spacing: 1px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="crown">♛</div>
+    <h1>𝑂𝑁𝐼𝐶𝐻𝐴𝑁 𝑀𝑂𝐷</h1>
+    <div class="sub">✦ Patch Server Manager ✦</div>
+  </header>
+
+  <section class="card" id="auth-card">
+    <h2><span class="dot"></span>Kết nối GitHub</h2>
+    <div class="row cols-2">
+      <div>
+        <label for="pat-input">GitHub Personal Access Token (fine-grained, quyền Contents: Read and write cho repo onichan-mod-server)</label>
+        <input id="pat-input" type="password" autocomplete="off" placeholder="github_pat_... hoặc ghp_...">
+      </div>
+      <div>
+        <label for="repo-input">Repository</label>
+        <input id="repo-input" type="text" value="Kobthaha/onichan-mod-server" readonly>
+      </div>
+    </div>
+    <div class="toolbar">
+      <button class="btn" id="btn-connect">LƯU PAT &amp; TẢI MANIFEST</button>
+      <button class="btn ghost" id="btn-forget">XOÁ PAT ĐÃ LƯU</button>
+      <span class="spacer"></span>
+      <span class="pill" id="status-pill">Chưa kết nối</span>
+    </div>
+    <div class="muted" style="margin-top:10px">PAT chỉ được lưu trong localStorage của trình duyệt này và gửi trực tiếp tới api.github.com. Không lưu lên server nào khác.</div>
+  </section>
+
+  <section class="card hidden" id="editor-card">
+    <h2><span class="dot"></span>Manifest</h2>
+    <div class="row cols-2">
+      <div>
+        <label for="manifest-version">Version (tự tăng khi lưu)</label>
+        <input id="manifest-version" type="text" readonly>
+      </div>
+      <div>
+        <label for="manifest-updated">Cập nhật lần cuối</label>
+        <input id="manifest-updated" type="text" readonly>
+      </div>
+    </div>
+
+    <div id="apps-container"></div>
+
+    <div class="toolbar">
+      <button class="btn ghost" id="btn-add-app">+ THÊM APP ĐÍCH</button>
+      <span class="spacer"></span>
+      <button class="btn" id="btn-save">LƯU MANIFEST LÊN GITHUB</button>
+    </div>
+  </section>
+
+  <section class="card hidden" id="advanced-card">
+    <h2><span class="dot"></span>JSON nâng cao</h2>
+    <label for="json-box">Sửa trực tiếp manifest.json (bấm ÁP DỤNG JSON trước khi LƯU MANIFEST)</label>
+    <textarea id="json-box" spellcheck="false" style="min-height:220px"></textarea>
+    <div class="toolbar">
+      <button class="btn ghost" id="btn-refresh-json">LÀM MỚI TỪ FORM</button>
+      <button class="btn ghost" id="btn-apply-json">ÁP DỤNG JSON</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><span class="dot"></span>Nhật ký</h2>
+    <div class="log" id="log">Sẵn sàng.</div>
+  </section>
+
+  <footer>𝑂𝑁𝐼𝐶𝐻𝐴𝑁 𝑀𝑂𝐷 • GitHub Pages manifest server</footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  const OWNER = "Kobthaha";
+  const REPO = "onichan-mod-server";
+  const BRANCH = "main";
+  const PAGES_BASE = `https://${OWNER.toLowerCase()}.github.io/${REPO}/`;
+  const RAW_BASE = `https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/`;
+  const PAT_KEY = "onichan_admin_pat_v1";
+
+  const $ = (id) => document.getElementById(id);
+  const els = {
+    pat: $("pat-input"),
+    connect: $("btn-connect"),
+    forget: $("btn-forget"),
+    status: $("status-pill"),
+    editor: $("editor-card"),
+    advanced: $("advanced-card"),
+    version: $("manifest-version"),
+    updated: $("manifest-updated"),
+    apps: $("apps-container"),
+    addApp: $("btn-add-app"),
+    save: $("btn-save"),
+    jsonBox: $("json-box"),
+    refreshJson: $("btn-refresh-json"),
+    applyJson: $("btn-apply-json"),
+    log: $("log")
+  };
+
+  const state = {
+    pat: localStorage.getItem(PAT_KEY) || "",
+    manifestSha: null,
+    manifest: { version: 1, updated_at: "", apps: [] },
+    busy: false
+  };
+
+  const DEFAULT_APPS = [
+    { id: "system-ffm", name: "FFM", bundle_id: "com.dts.freefiremax", icon_url: "https://i.ibb.co/jZMDVKPs/IMG-8637.png", hidden: false, patches: [] },
+    { id: "system-ffth", name: "FFTH", bundle_id: "com.dts.freefireth", icon_url: "https://i.ibb.co/27CQSgHV/IMG-8638.png", hidden: false, patches: [] },
+    { id: "system-capcut", name: "CAPCUT", bundle_id: "com.lemon.lvoverseas", icon_url: "https://i.ibb.co/Gv6DThXB/IMG-8639.jpg", hidden: false, patches: [] },
+    { id: "system-pubg", name: "PUBG", bundle_id: "com.tencent.ig", icon_url: "https://i.ibb.co/5Xvm4Nc6/IMG-8640.jpg", hidden: false, patches: [] },
+    { id: "system-lienquan", name: "LIÊN QUÂN", bundle_id: "com.garena.game.kgvn", icon_url: "https://i.ibb.co/3mr8wR8m/IMG-8641.jpg", hidden: false, patches: [] },
+    { id: "system-locket", name: "LOCKET", bundle_id: "com.locket.Locket", icon_url: "https://i.ibb.co/pBcZv1RX/IMG-8870.jpg", hidden: false, patches: [] }
+  ];
+
+  function log(message, kind) {
+    const line = document.createElement("div");
+    if (kind) line.className = kind;
+    const stamp = new Date().toLocaleTimeString("vi-VN", { hour12: false });
+    line.textContent = `[${stamp}] ${message}`;
+    els.log.appendChild(line);
+    els.log.scrollTop = els.log.scrollHeight;
+  }
+
+  function setStatus(text, kind) {
+    els.status.textContent = text;
+    els.status.className = "pill" + (kind ? " " + kind : "");
+  }
+
+  function setBusy(value) {
+    state.busy = value;
+    [els.connect, els.save, els.addApp, els.applyJson, els.refreshJson].forEach((b) => { b.disabled = value; });
+    document.querySelectorAll(".btn-dynamic").forEach((b) => { b.disabled = value; });
+  }
+
+  function utf8ToBase64(text) {
+    const bytes = new TextEncoder().encode(text);
+    let binary = "";
+    const chunk = 0x8000;
+    for (let i = 0; i < bytes.length; i += chunk) {
+      binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+    }
+    return btoa(binary);
+  }
+
+  function base64ToUtf8(b64) {
+    const binary = atob(b64.replace(/\s/g, ""));
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+    return new TextDecoder("utf-8").decode(bytes);
+  }
+
+  function bytesToBase64(bytes) {
+    let binary = "";
+    const chunk = 0x8000;
+    for (let i = 0; i < bytes.length; i += chunk) {
+      binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+    }
+    return btoa(binary);
+  }
+
+  async function sha256Hex(arrayBuffer) {
+    const digest = await crypto.subtle.digest("SHA-256", arrayBuffer);
+    return Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, "0")).join("");
+  }
+
+  async function gh(path, options) {
+    const opts = options || {};
+    const headers = Object.assign({
+      "Authorization": `Bearer ${state.pat}`,
+      "Accept": "application/vnd.github+json",
+      "X-GitHub-Api-Version": "2022-11-28"
+    }, opts.headers || {});
+    const response = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/${path}`, Object.assign({}, opts, { headers }));
+    return response;
+  }
+
+  async function getFile(path) {
+    const response = await gh(`contents/${encodeURIComponent(path).replace(/%2F/g, "/")}?ref=${BRANCH}`);
+    if (response.status === 404) return null;
+    if (!response.ok) {
+      const text = await response.text();
+      throw new Error(`GitHub ${response.status}: ${text.slice(0, 200)}`);
+    }
+    const data = await response.json();
+    return { sha: data.sha, text: base64ToUtf8(data.content || "") };
+  }
+
+  async function putFile(path, base64Content, message, sha) {
+    const body = { message, content: base64Content, branch: BRANCH };
+    if (sha) body.sha = sha;
+    const response = await gh(`contents/${encodeURIComponent(path).replace(/%2F/g, "/")}`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body)
+    });
+    if (!response.ok) {
+      const text = await response.text();
+      throw new Error(`GitHub ${response.status}: ${text.slice(0, 300)}`);
+    }
+    return response.json();
+  }
+
+  function normalizeManifest(raw) {
+    const manifest = (raw && typeof raw === "object") ? raw : {};
+    manifest.version = Number.isFinite(Number(manifest.version)) ? Number(manifest.version) : 1;
+    manifest.updated_at = manifest.updated_at || "";
+    manifest.apps = Array.isArray(manifest.apps) ? manifest.apps : [];
+    manifest.apps.forEach((app) => {
+      app.id = String(app.id || "");
+      app.name = String(app.name || "");
+      app.bundle_id = app.bundle_id ? String(app.bundle_id) : "";
+      app.icon_url = app.icon_url ? String(app.icon_url) : "";
+      app.hidden = app.hidden === true;
+      app.patches = Array.isArray(app.patches) ? app.patches : [];
+      app.patches.forEach((patch) => {
+        patch.id = String(patch.id || "");
+        patch.name = String(patch.name || "");
+        patch.url = patch.url ? String(patch.url) : "";
+        patch.sha256 = patch.sha256 ? String(patch.sha256) : "";
+        patch.password = patch.password ? String(patch.password) : "";
+        patch.type = patch.type ? String(patch.type) : "";
+      });
+    });
+    return manifest;
+  }
+
+  function render() {
+    els.version.value = state.manifest.version;
+    els.updated.value = state.manifest.updated_at || "(chưa có)";
+    els.apps.innerHTML = "";
+
+    if (!state.manifest.apps.length) {
+      const empty = document.createElement("div");
+      empty.className = "muted";
+      empty.style.padding = "14px 0";
+      empty.textContent = "Chưa có app đích nào. Bấm + THÊM APP ĐÍCH.";
+      els.apps.appendChild(empty);
+    }
+
+    state.manifest.apps.forEach((app, appIndex) => {
+      const card = document.createElement("div");
+      card.className = "app-card";
+
+      const head = document.createElement("div");
+      head.className = "app-head";
+      const nameEl = document.createElement("span");
+      nameEl.className = "name";
+      nameEl.textContent = app.name || "(chưa đặt tên)";
+      const idEl = document.createElement("span");
+      idEl.className = "id";
+      idEl.textContent = app.id || "(no id)";
+      head.appendChild(nameEl);
+      head.appendChild(idEl);
+
+      const spacer = document.createElement("span");
+      spacer.className = "spacer";
+      head.appendChild(spacer);
+
+      const hiddenLabel = document.createElement("label");
+      hiddenLabel.className = "toggle";
+      const hiddenBox = document.createElement("input");
+      hiddenBox.type = "checkbox";
+      hiddenBox.checked = app.hidden === true;
+      hiddenBox.addEventListener("change", () => {
+        app.hidden = hiddenBox.checked;
+        render();
+      });
+      hiddenLabel.appendChild(hiddenBox);
+      hiddenLabel.appendChild(document.createTextNode("Ẩn app khỏi IPA"));
+      head.appendChild(hiddenLabel);
+
+      const removeApp = document.createElement("button");
+      removeApp.className = "btn danger small btn-dynamic";
+      removeApp.textContent = "XOÁ APP";
+      removeApp.addEventListener("click", () => {
+        if (!confirm(`Xoá app "${app.name || app.id}" khỏi manifest?`)) return;
+        state.manifest.apps.splice(appIndex, 1);
+        render();
+      });
+      head.appendChild(removeApp);
+      card.appendChild(head);
+
+      const grid = document.createElement("div");
+      grid.className = "row cols-2";
+
+      const field = (labelText, value, placeholder, onChange, readOnly) => {
+        const wrap = document.createElement("div");
+        const label = document.createElement("label");
+        label.textContent = labelText;
+        const input = document.createElement("input");
+        input.type = "text";
+        input.value = value || "";
+        input.placeholder = placeholder || "";
+        if (readOnly) input.readOnly = true;
+        input.addEventListener("input", () => onChange(input.value));
+        wrap.appendChild(label);
+        wrap.appendChild(input);
+        return wrap;
+      };
+
+      grid.appendChild(field("App ID (vd: system-ffth, system-capcut, custom-id)", app.id, "system-ffth", (v) => { app.id = v.trim(); }));
+      grid.appendChild(field("Tên hiển thị app", app.name, "FFTH", (v) => { app.name = v; }));
+      grid.appendChild(field("Bundle ID", app.bundle_id, "com.dts.freefireth", (v) => { app.bundle_id = v.trim(); }));
+      grid.appendChild(field("Icon URL (https://...)", app.icon_url, "https://...", (v) => { app.icon_url = v.trim(); }));
+      card.appendChild(grid);
+
+      const patchesTitle = document.createElement("label");
+      patchesTitle.style.marginTop = "16px";
+      patchesTitle.textContent = `Patches (${app.patches.length})`;
+      card.appendChild(patchesTitle);
+
+      app.patches.forEach((patch, patchIndex) => {
+        card.appendChild(renderPatch(app, patch, patchIndex));
+      });
+
+      const addPatch = document.createElement("button");
+      addPatch.className = "btn ghost small btn-dynamic";
+      addPatch.style.marginTop = "10px";
+      addPatch.textContent = "+ THÊM PATCH";
+      addPatch.addEventListener("click", () => {
+        app.patches.push({
+          id: (crypto.randomUUID ? crypto.randomUUID() : "patch-" + Date.now().toString(36)),
+          name: "",
+          url: "",
+          sha256: "",
+          password: "",
+          type: ""
+        });
+        render();
+      });
+      card.appendChild(addPatch);
+
+      els.apps.appendChild(card);
+    });
+
+    els.jsonBox.value = JSON.stringify(state.manifest, null, 2);
+  }
+
+  function renderPatch(app, patch, patchIndex) {
+    const box = document.createElement("div");
+    box.className = "patch-card";
+
+    const title = document.createElement("div");
+    title.className = "patch-title";
+    const badge = document.createElement("span");
+    badge.className = "badge";
+    badge.textContent = patch.id ? patch.id.slice(0, 18) : "new-patch";
+    const label = document.createElement("span");
+    label.className = "muted";
+    label.textContent = patch.name || "(chưa đặt tên patch)";
+    title.appendChild(badge);
+    title.appendChild(label);
+
+    const spacer = document.createElement("span");
+    spacer.className = "spacer";
+    title.appendChild(spacer);
+
+    const remove = document.createElement("button");
+    remove.className = "btn danger small btn-dynamic";
+    remove.textContent = "XOÁ PATCH";
+    remove.addEventListener("click", () => {
+      if (!confirm(`Xoá patch "${patch.name || patch.id}"?`)) return;
+      app.patches.splice(patchIndex, 1);
+      render();
+    });
+    title.appendChild(remove);
+    box.appendChild(title);
+
+    const grid = document.createElement("div");
+    grid.className = "row cols-2";
+
+    const field = (labelText, value, placeholder, onChange, type) => {
+      const wrap = document.createElement("div");
+      const lbl = document.createElement("label");
+      lbl.textContent = labelText;
+      const input = document.createElement("input");
+      input.type = type || "text";
+      input.value = value || "";
+      input.placeholder = placeholder || "";
+      input.addEventListener("input", () => onChange(input.value));
+      wrap.appendChild(lbl);
+      wrap.appendChild(input);
+      return wrap;
+    };
+
+    grid.appendChild(field("Patch ID", patch.id, "uuid", (v) => { patch.id = v.trim(); }));
+    grid.appendChild(field("Tên patch hiển thị trong IPA", patch.name, "Ví dụ: Aim Headshot", (v) => { patch.name = v; }));
+    grid.appendChild(field("Loại (aim / holo / mod)", patch.type, "aim", (v) => { patch.type = v.trim(); }));
+    grid.appendChild(field("Password (nếu patch có mật khẩu)", patch.password, "", (v) => { patch.password = v; }));
+    grid.appendChild(field("URL file .3105 (tự điền khi upload)", patch.url, "https://raw.githubusercontent.com/...", (v) => { patch.url = v.trim(); }));
+    grid.appendChild(field("SHA-256 (tự tính khi upload)", patch.sha256, "", (v) => { patch.sha256 = v.trim().toLowerCase(); }));
+    box.appendChild(grid);
+
+    const uploadRow = document.createElement("div");
+    uploadRow.className = "toolbar";
+    const fileInput = document.createElement("input");
+    fileInput.type = "file";
+    fileInput.accept = ".3105";
+    fileInput.style.display = "none";
+    const uploadBtn = document.createElement("button");
+    uploadBtn.className = "btn small btn-dynamic";
+    uploadBtn.textContent = "TẢI FILE .3105 LÊN";
+    uploadBtn.addEventListener("click", () => fileInput.click());
+    fileInput.addEventListener("change", async () => {
+      const file = fileInput.files && fileInput.files[0];
+      if (!file) return;
+      await uploadPatchFile(app, patch, file);
+      fileInput.value = "";
+    });
+    const hint = document.createElement("span");
+    hint.className = "muted";
+    hint.textContent = "Upload sẽ tự tính SHA-256, điền URL và cập nhật manifest.";
+    uploadRow.appendChild(uploadBtn);
+    uploadRow.appendChild(hint);
+    uploadRow.appendChild(fileInput);
+    box.appendChild(uploadRow);
+
+    return box;
+  }
+
+  async function uploadPatchFile(app, patch, file) {
+    if (!state.pat) { log("Chưa có PAT.", "bad"); return; }
+    if (file.size > 190 * 1024 * 1024) {
+      log("File quá lớn (>190MB). GitHub Contents API giới hạn upload ~100MB; hãy dùng file nhỏ hơn hoặc upload thủ công vào thư mục patches/.", "bad");
+      return;
+    }
+    try {
+      setBusy(true);
+      setStatus("Đang upload...", "");
+      const buffer = await file.arrayBuffer();
+      const sha = await sha256Hex(buffer);
+      const base64 = bytesToBase64(new Uint8Array(buffer));
+      const safeName = file.name.replace(/[^A-Za-z0-9._-]/g, "_");
+      const path = `patches/${Date.now()}-${safeName}`;
+      log(`Upload ${path} (${(file.size / 1024).toFixed(1)} KB)...`);
+      await putFile(path, base64, `Upload patch ${patch.name || file.name}`, null);
+      patch.url = RAW_BASE + path.split("/").map(encodeURIComponent).join("/");
+      patch.sha256 = sha;
+      if (!patch.id) patch.id = (crypto.randomUUID ? crypto.randomUUID() : "patch-" + Date.now().toString(36));
+      if (!patch.name) patch.name = file.name.replace(/\.3105$/i, "");
+      log(`Đã upload ${file.name} | SHA-256 ${sha}`, "ok");
+      render();
+      setStatus("Upload xong — nhớ LƯU MANIFEST", "warn");
+    } catch (error) {
+      log(`Upload lỗi: ${error.message}`, "bad");
+      setStatus("Upload lỗi", "bad");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function connect() {
+    const pat = els.pat.value.trim();
+    if (!pat) {
+      log("Hãy nhập GitHub PAT trước.", "bad");
+      return;
+    }
+    state.pat = pat;
+    localStorage.setItem(PAT_KEY, pat);
+    try {
+      setBusy(true);
+      setStatus("Đang tải manifest...", "");
+      log("Đang xác thực PAT và tải manifest.json...");
+      const file = await getFile("manifest.json");
+      if (file) {
+        state.manifestSha = file.sha;
+        state.manifest = normalizeManifest(JSON.parse(file.text));
+        log(`Đã tải manifest.json (v${state.manifest.version}, ${state.manifest.apps.length} apps)`, "ok");
+      } else {
+        state.manifestSha = null;
+        state.manifest = normalizeManifest({ version: 1, updated_at: new Date().toISOString(), apps: DEFAULT_APPS });
+        log("manifest.json chưa tồn tại — tạo mới từ template.", "warn");
+      }
+      els.editor.classList.remove("hidden");
+      els.advanced.classList.remove("hidden");
+      render();
+      setStatus("Đã kết nối", "ok");
+    } catch (error) {
+      log(`Kết nối lỗi: ${error.message}`, "bad");
+      setStatus("Kết nối lỗi", "bad");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function saveManifest() {
+    if (!state.pat) { log("Chưa có PAT.", "bad"); return; }
+    try {
+      setBusy(true);
+      setStatus("Đang lưu manifest...", "");
+      state.manifest.version = Number(state.manifest.version || 0) + 1;
+      state.manifest.updated_at = new Date().toISOString();
+      const text = JSON.stringify(state.manifest, null, 2) + "\n";
+      const result = await putFile("manifest.json", utf8ToBase64(text), `Update manifest v${state.manifest.version}`, state.manifestSha);
+      state.manifestSha = result && result.content ? result.content.sha : state.manifestSha;
+      render();
+      log(`Đã lưu manifest v${state.manifest.version} lên GitHub.`, "ok");
+      setStatus(`Đã lưu v${state.manifest.version}`, "ok");
+    } catch (error) {
+      log(`Lưu lỗi: ${error.message}`, "bad");
+      setStatus("Lưu lỗi", "bad");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  function applyJson() {
+    try {
+      const parsed = JSON.parse(els.jsonBox.value);
+      state.manifest = normalizeManifest(parsed);
+      render();
+      log("Đã áp dụng JSON vào form.", "ok");
+    } catch (error) {
+      log(`JSON không hợp lệ: ${error.message}`, "bad");
+    }
+  }
+
+  els.connect.addEventListener("click", connect);
+  els.forget.addEventListener("click", () => {
+    localStorage.removeItem(PAT_KEY);
+    state.pat = "";
+    els.pat.value = "";
+    setStatus("Đã xoá PAT", "");
+    log("Đã xoá PAT khỏi trình duyệt.");
+  });
+  els.save.addEventListener("click", saveManifest);
+  els.applyJson.addEventListener("click", applyJson);
+  els.refreshJson.addEventListener("click", () => { render(); log("Đã làm mới JSON từ form."); });
+  els.addApp.addEventListener("click", () => {
+    state.manifest.apps.push({
+      id: "custom-" + Date.now().toString(36),
+      name: "APP MỚI",
+      bundle_id: "",
+      icon_url: "",
+      hidden: false,
+      patches: []
+    });
+    render();
+  });
+
+  if (state.pat) {
+    els.pat.value = state.pat;
+    log("Đã có PAT lưu sẵn — bấm LƯU PAT & TẢI MANIFEST để bắt đầu.");
+  }
+})();
+</script>
+</body>
+</html>

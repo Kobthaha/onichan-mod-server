@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-17T00:00:00Z",
+  "apps": [
+    {
+      "id": "system-ffm",
+      "name": "FFM",
+      "bundle_id": "com.dts.freefiremax",
+      "icon_url": "https://i.ibb.co/jZMDVKPs/IMG-8637.png",
+      "hidden": false,
+      "patches": []
+    },
+    {
+      "id": "system-ffth",
+      "name": "FFTH",
+      "bundle_id": "com.dts.freefireth",
+      "icon_url": "https://i.ibb.co/27CQSgHV/IMG-8638.png",
+      "hidden": false,
+      "patches": []
+    },
+    {
+      "id": "system-capcut",
+      "name": "CAPCUT",
+      "bundle_id": "com.lemon.lvoverseas",
+      "icon_url": "https://i.ibb.co/Gv6DThXB/IMG-8639.jpg",
+      "hidden": false,
+      "patches": []
+    },
+    {
+      "id": "system-pubg",
+      "name": "PUBG",
+      "bundle_id": "com.tencent.ig",
+      "icon_url": "https://i.ibb.co/5Xvm4Nc6/IMG-8640.jpg",
+      "hidden": false,
+      "patches": []
+    },
+    {
+      "id": "system-lienquan",
+      "name": "LIÊN QUÂN",
+      "bundle_id": "com.garena.game.kgvn",
+      "icon_url": "https://i.ibb.co/3mr8wR8m/IMG-8641.jpg",
+      "hidden": false,
+      "patches": []
+    },
+    {
+      "id": "system-locket",
+      "name": "LOCKET",
+      "bundle_id": "com.locket.Locket",
+      "icon_url": "https://i.ibb.co/pBcZv1RX/IMG-8870.jpg",
+      "hidden": false,
+      "patches": []
+    }
+  ]
+}
